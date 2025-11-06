@@ -1,22 +1,22 @@
 import TaskItem from "./TaskItem";
 
 // types/index.ts
-export type TaskStatus = "pending" | "in-progress" | "completed";
+// export type TaskStatus = "pending" | "in-progress" | "completed";
 
-export interface Task {
-  id: string;
-  title: string;
-  description: string;
-  status: TaskStatus;
-  priority: "low" | "medium" | "high";
-  dueDate: string;
-}
+// export interface Task {
+//   id: string;
+//   title: string;
+//   description: string;
+//   status: TaskStatus;
+//   priority: "low" | "medium" | "high";
+//   dueDate: string;
+// }
 
-export interface TaskListProps {
-  tasks: Task[];
-  onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
-  onDelete: (taskId: string) => void;
-}
+// export interface TaskListProps {
+//   tasks: Task[];
+//   onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
+//   onDelete: (taskId: string) => void;
+// }
 
 // 1. Map over the tasks and render a TaskListItem for each task
 // 2. Pass the onStatusChange and onDelete to the TaskListItem

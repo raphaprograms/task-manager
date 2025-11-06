@@ -1,6 +1,7 @@
 import { useState } from "react";
 import TaskList, { type Task } from "./components/TaskList";
 import "./App.css";
+import { type Task } from './types';
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([

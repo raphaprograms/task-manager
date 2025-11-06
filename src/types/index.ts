@@ -1,13 +1,32 @@
 
 
-type TaskStatus = 'pending' | 'inprogress' | 'completed';
-type TaskPriority = 'low' | 'med' | 'high';
+export type TaskStatus = 'pending' | 'in-progress' | 'completed';
+export type TaskPriority = 'low' | 'med' | 'high';
 
-interface Task {
+export interface Task {
     id: string;
     title: string;
     description?: string;
     status: TaskStatus;
     priority: TaskPriority;
     dueDate?: string;
+}
+
+export interface TaskListProps {
+  tasks: Task[];
+  onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
+  onDelete: (taskId: string) => void;
+}
+
+export interface TaskFilterProps {
+    onFilterChange: (filters: {
+        status?: TaskStatus;
+        priority?: TaskPriority;
+    }) => void;
+}
+
+export interface TaskItemProps {
+    task: Task;
+    onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
+    onDelete: (taskId: string) => void;
 }
