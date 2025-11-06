@@ -1,4 +1,6 @@
 import TaskItem from "./TaskItem";
+import type { TaskListProps } from "../types";
+import TaskFilter from "./TaskFilter";
 
 // types/index.ts
 // export type TaskStatus = "pending" | "in-progress" | "completed";
@@ -23,18 +25,25 @@ import TaskItem from "./TaskItem";
 // 3. Add the select5 and delete button and use the nStatusChange and onDelete to handle the user interactions
 // 4. Implement the filter feature
 
-function TaskList({ tasks, onStatusChange, onDelete }: TaskListProps) {
+function TaskList({ tasks, onStatusChange, onDelete, onFilterChange }: TaskListProps) {
   return (
     <div>
+      <TaskFilter onFilterChange={onFilterChange}/>
+
       <h2 className="text-4xl mb-10">Task List</h2>
-      {tasks.map((task) => (
+      {tasks.length > 0 ? (
+        tasks.map((task) => (
+          
         <TaskItem
           task={task}
           key={task.id}
           onStatusChange={onStatusChange}
           onDelete={onDelete}
         />
-      ))}
+      ))
+    ) : (
+      <p>No related tasks found.</p>
+    )}
     </div>
   );
 }

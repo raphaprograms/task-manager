@@ -1,7 +1,7 @@
 
 
 export type TaskStatus = 'pending' | 'in-progress' | 'completed';
-export type TaskPriority = 'low' | 'med' | 'high';
+export type TaskPriority = 'low' | 'medium' | 'high';
 
 export interface Task {
     id: string;
@@ -16,6 +16,10 @@ export interface TaskListProps {
   tasks: Task[];
   onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
   onDelete: (taskId: string) => void;
+  onFilterChange: (filters: {
+        status?: TaskStatus;
+        priority?: TaskPriority;
+    }) => void;
 }
 
 export interface TaskFilterProps {

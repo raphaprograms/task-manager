@@ -1,7 +1,8 @@
 import { useState } from "react";
-import TaskList, { type Task } from "./components/TaskList";
+import TaskList from "./components/TaskList";
 import "./App.css";
-import { type Task } from './types';
+import TaskFilter from './components/TaskFilter'
+import type { Task, TaskStatus, TaskPriority } from './types';
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([
@@ -50,18 +51,49 @@ function App() {
     },
   ]);
 
-  const onDelete = () => {};
+  const [filters, setFilters] = useState<{ 
+    status?: TaskStatus | ''; 
+    priority?: TaskPriority | '';
+  }>({
+    status: '',
+    priority: '',
+  });
 
-  const onStatusChange = () => {};
+  const onDelete = (taskId: string) => {
+    setTasks(prevTasks => prevTasks.filter(task => task.id !== taskId));
+  };
 
+  const onStatusChange = (taskId: string, newStatus: TaskStatus) => {
+    setTasks(prevTasks => 
+      prevTasks.map(task => (
+        task.id === taskId ? {...task, status: newStatus } : task
+      )));
+  };
+
+  const handleFilterChange = (newFilters: typeof filters) => {
+    setFilters(newFilters)
+  }
+
+  const filteredTasks = tasks.filter(task => {
+      if (filters.status && task.status !== filters.status){
+        return false;
+      }
+
+      if (filters.priority && task.priority !== filters.priority) {
+        return false;
+      }
+      return true;
+    })
+  
   return (
     <div className="p-5 bg-zinc-900 text-white h-screen">
       <h1 className="text-5xl mb-10">Tasks Manager App</h1>
 
       <TaskList
-        tasks={tasks}
+        tasks={filteredTasks}
         onDelete={onDelete}
         onStatusChange={onStatusChange}
+        onFilterChange={handleFilterChange}
       />
     </div>
   );
